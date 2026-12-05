@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#100d18"><title>Miuvia — смотрим вместе</title>
+<link rel="preconnect" href="https://image.tmdb.org"><link rel="stylesheet" href="/style.css">
+</head><body>
+<header class="topbar">
+  <a class="brand" href="#"><span class="brand-mark">M</span><span>MIUVIA<small>СМОТРЯТ</small></span></a>
+  <nav><a href="#catalog">Каталог</a><a href="#favorites">Избранное</a><a href="#watch">Вместе</a></nav>
+  <div class="top-actions"><button class="ghost" id="profile-open">Войти</button><button class="menu" id="menu">☰</button></div>
+</header>
+<section class="hero">
+  <div class="hero-copy"><span class="eyebrow">ТВОЙ ДОМАШНИЙ КИНОТЕАТР</span>
+    <h1>Истории,<br><em>которые сближают.</em></h1>
+    <p>Выбирай любимое кино, устраивай уютные вечера и смотри вместе — даже на расстоянии.</p>
+    <a class="primary" href="#catalog">Найти что посмотреть <span>↗</span></a>
+  </div>
+  <div class="hero-art"><div class="orb"></div><div class="poster-stack"><div class="stack-card back">TONIGHT<br><b>IS YOURS</b></div><div class="stack-card front"><span>MIUVIA ORIGINAL</span><b>КИНО<br>ВМЕСТЕ</b><small>YOUR NEXT FAVORITE STORY</small></div></div></div>
+</section>
+<main>
+<section id="catalog" class="section">
+  <div class="section-head"><div><span class="eyebrow">ТВОЯ СЛЕДУЮЩАЯ ИСТОРИЯ</span><h2>Что будем смотреть?</h2></div><span class="muted" id="catalog-note">Поиск по фильмам, сериалам и аниме</span></div>
+  <div class="searchbar"><span>⌕</span><input id="search" placeholder="Название фильма, сериала или аниме..." autocomplete="off"><button id="search-btn">Найти</button></div>
+  <div class="filters"><button class="filter active" data-kind="multi">Всё</button><button class="filter" data-kind="movie">Фильмы</button><button class="filter" data-kind="tv">Сериалы</button><button class="filter" data-kind="anime">Аниме</button></div>
+  <div id="movies" class="movie-grid"><div class="empty-state">Введи название в поиск — и найдём твою следующую историю ✨</div></div>
+</section>
+<section id="favorites" class="section">
+  <div class="section-head"><div><span class="eyebrow">ТВОЯ КОЛЛЕКЦИЯ</span><h2>Избранное</h2></div></div>
+  <div id="favorite-list" class="movie-grid"><div class="empty-state">Сохраняй понравившиеся фильмы сердечком.</div></div>
+</section>
+<section id="watch" class="section">
+  <div class="section-head"><div><span class="eyebrow">WATCH PARTY</span><h2>Вечер кино вместе</h2></div></div>
+  <div class="watch-layout">
+    <div class="panel room-panel"><span class="panel-icon">✦</span><h3>Ваша комната</h3><p>Создай комнату и отправь подруге ссылку или код. Она сможет подключиться из любого места.</p>
+      <button class="primary full" id="create-room">Создать комнату</button>
+      <div class="or">ИЛИ ПОДКЛЮЧИТЬСЯ</div><div class="join-row"><input id="room-code" maxlength="6" placeholder="КОД КОМНАТЫ"><button id="join-room">Войти</button></div>
+      <p class="room-status" id="room-status">Ты пока не в комнате.</p><button class="text-btn" id="copy-invite" hidden>Скопировать ссылку-приглашение ↗</button>
+    </div>
+    <div class="panel player-panel"><div class="player-top"><div><span class="eyebrow">СОВМЕСТНЫЙ ПРОСМОТР</span><h3 id="player-title">Выберите видео</h3></div><span class="live-dot">● LIVE</span></div>
+      <video id="video" controls playsinline></video>
+      <div class="video-source"><label for="video-url">Ссылка на видео (MP4 / WebM)</label><div class="join-row"><input id="video-url" placeholder="https://.../video.mp4"><button id="load-video">Загрузить</button></div><small>Используй прямую ссылку на видео, которое разрешено смотреть и распространять. Синхронизация работает для участников комнаты.</small></div>
+    </div>
+    <div class="panel chat-panel"><span class="eyebrow">ВАШИ ВПЕЧАТЛЕНИЯ</span><h3>Чат комнаты</h3><div id="chat" class="chat"><div class="chat-empty">Сообщения появятся здесь, когда вы подключитесь к комнате.</div></div><div class="join-row"><input id="chat-text" placeholder="Напиши что-нибудь..." maxlength="500"><button id="send-chat">➤</button></div></div>
+  </div>
+</section>
+<section class="section account-section"><div class="account-banner"><div><span class="eyebrow">ТВОЙ УГОЛОК MIUVIA</span><h2>Всё любимое — в одном месте.</h2><p>Создай аккаунт, чтобы сохранять избранное и возвращаться к своей коллекции.</p></div><button class="primary" id="profile-open-2">Создать профиль ↗</button></div></section>
+</main>
+<footer><span class="brand">MIUVIA <small>СМОТРЯТ</small></span><span>Смотри. Чувствуй. Делись. · Данные каталога: TMDB</span></footer>
+<div class="modal-backdrop" id="auth-modal" hidden><div class="modal"><button class="modal-close" id="modal-close">×</button><span class="eyebrow">РАДЫ ТЕБЯ ВИДЕТЬ</span><h2 id="auth-title">Войти в Miuvia</h2><p id="auth-hint">Войди, чтобы сохранять свою коллекцию.</p>
+  <form id="auth-form"><label>Email<input id="auth-email" type="email" required placeholder="you@example.com"></label><label>Пароль<input id="auth-password" type="password" minlength="6" required placeholder="Минимум 6 символов"></label><label id="nickname-label" hidden>Имя в профиле<input id="auth-nickname" maxlength="30" placeholder="Как тебя называть?"></label><button class="primary full" id="auth-submit">Войти</button></form>
+  <button class="text-btn" id="auth-switch">Нет аккаунта? Зарегистрироваться</button><p class="form-message" id="auth-message"></p><button class="text-btn" id="signout" hidden>Выйти из аккаунта</button>
+</div></div>
+<script src="/config.js"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="/app.js"></script>
+</body></html>

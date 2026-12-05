@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: miuvia-smotrit
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: NODE_VERSION
+        value: 22
+      - key: TMDB_API_KEY
+        sync: false
